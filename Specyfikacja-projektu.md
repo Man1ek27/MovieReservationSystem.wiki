@@ -172,25 +172,22 @@ Faza 2: Backend (2 tygodnie)
 
 Budowa API, modeli danych, logiki biznesowej.
 
-Faza 3: Frontend (2 tygodnie)
+Faza 3: Frontend (1 tygodnie)
 
 Implementacja interfejsu użytkownika, integracja z API.
 
-Faza 4: Testy i Real-time (1 tydzień)
+Faza 4: Testy i Real-time (2 dni)
 
-Implementacja WebSocket, testy jednostkowe i integracyjne.
+testy jednostkowe i integracyjne.
 
-Faza 5: Wdrożenie (1 tydzień)
+Faza 5: Wdrożenie (2 dni)
 
-Konfiguracja Docker, CI/CD, wdrożenie na serwerze.
 # 12. Testowanie
 Testy jednostkowe: Dla logiki biznesowej backendu i komponentów frontendowych.
 
 Testy integracyjne: Dla API i interakcji między modułami.
 
-Testy E2E (End-to-End): Symulacja ścieżek użytkownika (np. Cypress, Selenium).
-
-Testy obciążeniowe: Sprawdzenie wydajności systemu pod obciążeniem (np. JMeter, k6).
+Testy obciążeniowe: Sprawdzenie wydajności systemu pod obciążeniem.
 
 # 13. Ryzyka i Środki Zaradcze
 Ryzyko: Nadmierna liczba funkcji (Wysoki wpływ)
@@ -199,15 +196,11 @@ Zarządzanie: Zablokowanie wymagań po fazie planowania, priorytetyzacja funkcji
 
 Ryzyko: Błędy bezpieczeństwa (Wysoki wpływ)
 
-Zarządzanie: Audyty kodu, wykorzystanie sprawdzonych bibliotek i frameworków, regularne testy bezpieczeństwa.
-
 Ryzyko: Opóźnienia w projekcie (Średni wpływ)
 
 Zarządzanie: Praca iteracyjna (Agile), regularne spotkania statusowe, elastyczne zarządzanie zakresem.
 
 Ryzyko: Problemy z integracją płatności (Średni wpływ)
-
-Zarządzanie: Wczesne rozpoczęcie integracji, szczegółowe testy, wybór sprawdzonego dostawcy płatności.
 
 # 14. Kryteria Sukcesu
 Projekt zostanie uznany za sukces, jeśli:
@@ -220,25 +213,19 @@ Brak błędów krytycznych na produkcji.
 
 Pozytywna opinia użytkowników (np. średnia ocena > 4.5 w ankietach).
 
-System jest stabilny i wydajny.
-
 # 15. Szacunkowe Nakłady Pracy
-Całkowity szacowany czas pracy: około 160 godzin roboczych (przykładowo):
+Całkowity szacowany czas pracy: około 100 godzin roboczych (przykładowo):
 
 Analiza i projektowanie: 12h
 
 Backend API (CRUD, JWT): 35h
 
-Frontend UI (React): 30h
-
-Uwierzytelnianie i sesje: 15h
+Frontend UI : 10h
 
 WebSocket - realtime: 10h
 
-Testy (unit + E2E): 15h
+Testy (unit + E2E): 5h
 
-Docker/CI/Deployment: 10h
+Dokumentacja techniczna: 3h
 
-Dokumentacja techniczna: 8h
-
-Bufor czasowy / błędy: 25h
+Bufor czasowy / błędy: 20h
