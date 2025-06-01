@@ -75,38 +75,30 @@ Algorytmy notyfikacji: Sprawdzanie zbliżających się seansów, wyzwalanie powi
 
 Algorytmy kolejkowania wiadomości: Buforowanie i kolejkowanie aktualizacji dostępności miejsc dla wielu klientów (WebSocket).
 
-# 7. Struktura Klas (na podstawie diagramu)
-## Jak przedstawiono na diagramie klas, system będzie składał się z następujących kluczowych klas:
+# 7. Struktura Klas (na podstawie zaktualizowanego diagramu)
+Jak przedstawiono na diagramie klas, system będzie składał się z następujących kluczowych klas, reprezentujących model danych aplikacji:
 
-User: Reprezentuje użytkownika systemu z danymi takimi jak userId, name, email, password, phoneNumber.
+User: Reprezentuje użytkownika systemu. Zawiera podstawowe dane takie jak userId (int), name, email, password i phoneNumber. Odpowiada za przechowywanie informacji o klientach korzystających z systemu.
 
-Admin: Reprezentuje administratora systemu z danymi takimi jak adminId, name, email, password. Odpowiada za zarządzanie filmami, kinami, seansami.
+Admin: Reprezentuje administratora systemu. Posiada atrybuty takie jak adminId (int), name, email i password. Administratorzy odpowiadają za zarządzanie treścią systemu, taką jak filmy, kina i seanse.
 
-Movie: Przechowuje informacje o filmie (movieId, title, description, language, genre, durationMinutes, releaseDate, posterUrl).
+Movie: Przechowuje szczegółowe informacje o filmie, takie jak movieId (int), title, description, language, genre, audioType (int: ORIGINAL, DUBBING, SUBTITLES), durationMinutes (int), releaseDate (Date) i posterUrl. Klasa ta jest centralnym punktem zarządzania treścią filmową.
 
-Theatre: Reprezentuje kino (theatreId, name, address, city).
+Theatre: Reprezentuje fizyczną lokalizację kina. Atrybuty to theatreId (int), name, address i city. Każde kino może zawierać wiele sal kinowych.
 
-Screen: Reprezentuje salę kinową w danym kinie (screenId, name, capacity, theatreId).
+Screen: Reprezentuje pojedynczą salę kinową w danym kinie. Posiada atrybuty takie jak screenId (int), name, capacity (int) oraz referencję do theatreId (int), do którego należy. Dodatkowo, zawiera listę Rows, co wskazuje na strukturę sali kinowej podzielonej na rzędy.
 
-Seat: Reprezentuje pojedyncze miejsce w sali kinowej (seatId, seatNumber, rowNumber, type, screenId).
+Row: Nowa klasa reprezentująca rząd w sali kinowej. Zawiera listę obiektów Seat i atrybut rowType (int: BASIC, VIP, SPECIAL), definiujący typ rzędu. To pozwala na bardziej szczegółowe odwzorowanie układu sali.
 
-Show: Reprezentuje pojedynczy seans filmowy (showId, showTime, showDate, price, movieId, screenId).
+Seat: Reprezentuje pojedyncze miejsce w rzędzie sali kinowej. Atrybuty to seatId (int), seatNumber (int) i type (String). Miejsca są powiązane z rzędami, a nie bezpośrednio z salą.
 
-Booking: Reprezentuje rezerwację dokonaną przez użytkownika (bookingId, bookingTime, totalAmount, status, userId, showId).
+Show: Reprezentuje pojedynczy seans filmowy, czyli konkretną projekcję filmu w danej sali o określonym czasie. Atrybuty to showId (int), showTime (Date), showDate (Date), price (double), movieId (int) i screenId (int).
 
-Payment: Przechowuje dane dotyczące płatności za rezerwację (paymentId, amount, paymentMethod, transactionId, paymentStatus, bookingId).
+Booking: Reprezentuje rezerwację dokonaną przez użytkownika. Zawiera bookingId (int), bookingTime (Date), totalAmount (double), status (int: PENDING, CONFIRMED, CANCELLED), userId (int) i showId (int).
 
-BookedSeat: Klasa asocjacyjna, która łączy Booking, Seat i Show, śledząc które miejsca są zarezerwowane dla danego seansu w ramach konkretnej rezerwacji (bookedSeatId, bookingId, seatId, showId, status).
+Payment: Przechowuje dane dotyczące transakcji płatniczej za rezerwację. Atrybuty to paymentId (int), amount (double), paymentMethod (String), transactionId (int) i paymentStatus (boolean: SUCCESS, FAILED), a także referencję bookingId (int).
 
-## Podział logiczny na warstwy (przykładowy):
-
-Model: Klasy reprezentujące encje danych (np. User, Movie, Booking).
-
-Serwisy: Logika biznesowa (np. UserService do rejestracji, BookingService do zarządzania rezerwacjami).
-
-Kontrolery: Obsługa żądań HTTP, wystawianie REST API (np. MovieController, BookingController).
-
-Dodatkowe komponenty: WebSocketHandler, DTO (Data Transfer Objects), Repozytoria (interfejsy do bazy danych).
+BookedSeat: Klasa asocjacyjna, która łączy Booking, Seat i Show. Służy do śledzenia, które konkretne Seat (obiekt Seat) są zarezerwowane dla danego Show w ramach konkretnej Booking. Posiada atrybuty bookedSeatId (int), bookingId (int), seat (obiekt Seat), showId (int) oraz status (int: AVAILABLE, BOOKED, RESERVED).
 
 # 8. Wykorzystane Technologie i Biblioteki (Przykłady) **?? TO ROWNIEZ D REWIZJI CALOSC ??**
 Frontend: React.js, TailwindCSS, React Query, React Router, Headless UI, Lucide icons.
