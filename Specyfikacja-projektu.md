@@ -76,7 +76,7 @@ Algorytmy notyfikacji: Sprawdzanie zbliżających się seansów, wyzwalanie powi
 Algorytmy kolejkowania wiadomości: Buforowanie i kolejkowanie aktualizacji dostępności miejsc dla wielu klientów (WebSocket).
 
 # 7. Struktura Klas (na podstawie diagramu)
-##Jak przedstawiono na diagramie klas, system będzie składał się z następujących kluczowych klas:
+## Jak przedstawiono na diagramie klas, system będzie składał się z następujących kluczowych klas:
 
 User: Reprezentuje użytkownika systemu z danymi takimi jak userId, name, email, password, phoneNumber.
 
@@ -177,7 +177,7 @@ Konsekwentna kolorystyka i nawigacja: Spójny wygląd i łatwa nawigacja.
 
 Tryb ciemny/jasny: Opcjonalny tryb wyświetlania.
 
-# 11. Etapy Realizacji / Harmonogram (Przykładowy) ?? TEZ DO REWIZJI ??
+# 11. Etapy Realizacji / Harmonogram (Przykładowy) ?? OD TAD WSZYSTKO NIZEJ TRZEBA POZMIENIAC ??
 Faza 1: Planowanie (1 tydzień)
 
 Określenie szczegółowych wymagań, wybór technologii.
@@ -197,3 +197,62 @@ Implementacja WebSocket, testy jednostkowe i integracyjne.
 Faza 5: Wdrożenie (1 tydzień)
 
 Konfiguracja Docker, CI/CD, wdrożenie na serwerze.
+# 12. Testowanie
+Testy jednostkowe: Dla logiki biznesowej backendu i komponentów frontendowych.
+
+Testy integracyjne: Dla API i interakcji między modułami.
+
+Testy E2E (End-to-End): Symulacja ścieżek użytkownika (np. Cypress, Selenium).
+
+Testy obciążeniowe: Sprawdzenie wydajności systemu pod obciążeniem (np. JMeter, k6).
+
+# 13. Ryzyka i Środki Zaradcze
+Ryzyko: Nadmierna liczba funkcji (Wysoki wpływ)
+
+Zarządzanie: Zablokowanie wymagań po fazie planowania, priorytetyzacja funkcji.
+
+Ryzyko: Błędy bezpieczeństwa (Wysoki wpływ)
+
+Zarządzanie: Audyty kodu, wykorzystanie sprawdzonych bibliotek i frameworków, regularne testy bezpieczeństwa.
+
+Ryzyko: Opóźnienia w projekcie (Średni wpływ)
+
+Zarządzanie: Praca iteracyjna (Agile), regularne spotkania statusowe, elastyczne zarządzanie zakresem.
+
+Ryzyko: Problemy z integracją płatności (Średni wpływ)
+
+Zarządzanie: Wczesne rozpoczęcie integracji, szczegółowe testy, wybór sprawdzonego dostawcy płatności.
+
+# 14. Kryteria Sukcesu
+Projekt zostanie uznany za sukces, jeśli:
+
+Wszystkie kluczowe funkcje działają zgodnie ze specyfikacją.
+
+Pokrycie testami kodu wynosi > 80%.
+
+Brak błędów krytycznych na produkcji.
+
+Pozytywna opinia użytkowników (np. średnia ocena > 4.5 w ankietach).
+
+System jest stabilny i wydajny.
+
+# 15. Szacunkowe Nakłady Pracy
+Całkowity szacowany czas pracy: około 160 godzin roboczych (przykładowo):
+
+Analiza i projektowanie: 12h
+
+Backend API (CRUD, JWT): 35h
+
+Frontend UI (React): 30h
+
+Uwierzytelnianie i sesje: 15h
+
+WebSocket - realtime: 10h
+
+Testy (unit + E2E): 15h
+
+Docker/CI/Deployment: 10h
+
+Dokumentacja techniczna: 8h
+
+Bufor czasowy / błędy: 25h
