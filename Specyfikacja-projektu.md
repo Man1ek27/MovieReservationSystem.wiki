@@ -42,3 +42,110 @@ Wyszukiwanie i filtrowanie danych: Po filmach, kinach, seansach, datach.
 
 Aktualizacje w czasie rzeczywistym: Dostępność miejsc, status rezerwacji.
 
+# 4. Wymagania Niefunkcjonalne
+Wydajność: Czas odpowiedzi systemu na kluczowe operacje (np. wyszukiwanie seansów, rezerwacja) poniżej 1 sekundy.
+
+Bezpieczeństwo: Użycie protokołu HTTPS, szyfrowanie haseł (np. bcrypt)**??? to do rewizji ???**
+
+Użyteczność: Intuicyjny interfejs użytkownika
+
+Zgodność: Responsywny interfejs użytkownika, dostosowany do urządzeń desktopowych, tabletów i mobilnych. **??? to do rewizji ???**
+
+# 5. Architektura Systemu
+Typ architektury: Klient-Serwer (np. Model-View-Controller/Service).
+
+Komponenty:
+
+Frontend: Interfejs użytkownika dostępny przez przeglądarkę.
+
+Backend: Logika biznesowa, API, obsługa bazy danych.
+
+Baza Danych: Przechowywanie danych o filmach, kinach, użytkownikach, rezerwacjach.
+
+WebSocket: Do komunikacji w czasie rzeczywistym (np. aktualizacja dostępności miejsc).
+
+Autoryzacja: Mechanizm uwierzytelniania i autoryzacji (np. JWT). **?? to do rewizji ??**
+
+# 6. Zastosowane Algorytmy (Przykłady) **?? TO BARDZO WAZNE DO REWIZJI CALOSC ??**
+Algorytmy uwierzytelniania: Tokenizacja i walidacja JWT, szyfrowanie haseł (bcrypt). 
+
+Zarządzanie sesją: Wygasanie tokenów, mechanizmy odświeżania sesji. 
+
+Algorytmy notyfikacji: Sprawdzanie zbliżających się seansów, wyzwalanie powiadomień. 
+
+Algorytmy kolejkowania wiadomości: Buforowanie i kolejkowanie aktualizacji dostępności miejsc dla wielu klientów (WebSocket).
+
+# 7. Struktura Klas (na podstawie diagramu)
+##Jak przedstawiono na diagramie klas, system będzie składał się z następujących kluczowych klas:
+
+User: Reprezentuje użytkownika systemu z danymi takimi jak userId, name, email, password, phoneNumber.
+
+Admin: Reprezentuje administratora systemu z danymi takimi jak adminId, name, email, password. Odpowiada za zarządzanie filmami, kinami, seansami.
+
+Movie: Przechowuje informacje o filmie (movieId, title, description, language, genre, durationMinutes, releaseDate, posterUrl).
+
+Theatre: Reprezentuje kino (theatreId, name, address, city).
+
+Screen: Reprezentuje salę kinową w danym kinie (screenId, name, capacity, theatreId).
+
+Seat: Reprezentuje pojedyncze miejsce w sali kinowej (seatId, seatNumber, rowNumber, type, screenId).
+
+Show: Reprezentuje pojedynczy seans filmowy (showId, showTime, showDate, price, movieId, screenId).
+
+Booking: Reprezentuje rezerwację dokonaną przez użytkownika (bookingId, bookingTime, totalAmount, status, userId, showId).
+
+Payment: Przechowuje dane dotyczące płatności za rezerwację (paymentId, amount, paymentMethod, transactionId, paymentStatus, bookingId).
+
+BookedSeat: Klasa asocjacyjna, która łączy Booking, Seat i Show, śledząc które miejsca są zarezerwowane dla danego seansu w ramach konkretnej rezerwacji (bookedSeatId, bookingId, seatId, showId, status).
+
+## Podział logiczny na warstwy (przykładowy):
+
+Model: Klasy reprezentujące encje danych (np. User, Movie, Booking).
+
+Serwisy: Logika biznesowa (np. UserService do rejestracji, BookingService do zarządzania rezerwacjami).
+
+Kontrolery: Obsługa żądań HTTP, wystawianie REST API (np. MovieController, BookingController).
+
+Dodatkowe komponenty: WebSocketHandler, DTO (Data Transfer Objects), Repozytoria (interfejsy do bazy danych).
+
+# 8. Wykorzystane Technologie i Biblioteki (Przykłady) **?? TO ROWNIEZ D REWIZJI CALOSC ??**
+Frontend: React.js, TailwindCSS, React Query, React Router, Headless UI, Lucide icons.
+
+Backend: Java (np. Spring Boot), WebSocket.
+
+Baza Danych: PostgreSQL lub MongoDB.
+
+DevOps: Docker, GitHub Actions.
+
+# 9. API i Modele Danych (Przykłady)
+Przykładowe Endpointy:
+
+GET /api/movies - Pobieranie listy filmów
+
+GET /api/movies/{id} - Pobieranie szczegółów filmu
+
+GET /api/theatres - Pobieranie listy kin
+
+GET /api/theatres/{id}/shows - Pobieranie seansów dla danego kina
+
+GET /api/shows/{id}/seats - Pobieranie dostępnych miejsc dla seansu
+
+POST /api/bookings - Tworzenie nowej rezerwacji
+
+PUT /api/bookings/{id}/payment - Finalizacja płatności za rezerwację
+
+POST /api/auth/register - Rejestracja użytkownika
+
+POST /api/auth/login - Logowanie użytkownika
+
+Przykładowy Model Danych (Booking):
+
+{
+  "id": "uuid",
+  "userId": "uuid",
+  "showId": "uuid",
+  "seatIds": ["uuid", "uuid"],
+  "bookingTime": "timestamp",
+  "totalAmount": "double",
+  "status": "enum(PENDING, CONFIRMED, CANCELLED)"
+}
