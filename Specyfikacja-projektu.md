@@ -149,3 +149,51 @@ Przykładowy Model Danych (Booking):
   "totalAmount": "double",
   "status": "enum(PENDING, CONFIRMED, CANCELLED)"
 }
+
+# 10. Interfejs Użytkownika ?? TEZ DO REWIZJI ??
+Główne widoki:
+
+Ekran logowania i rejestracji: Formularze z walidacją danych.
+
+Strona główna/Pulpit użytkownika: Przegląd aktualnego repertuaru, nadchodzących seansów.
+
+Widok filmu: Szczegóły filmu, dostępne seanse, wybór kina i daty.
+
+Widok seansu/wyboru miejsc: Interaktywny plan sali z możliwością wyboru miejsc.
+
+Podsumowanie rezerwacji i płatność: Ekran podsumowania, formularz płatności.
+
+Moje rezerwacje: Lista rezerwacji użytkownika, statusy, możliwość anulowania.
+
+Panel administracyjny: Zarządzanie filmami, kinami, seansami, użytkownikami.
+
+Elementy UX/UI:
+
+Responsywność: Dostosowanie do różnych rozmiarów ekranów (desktop, tablet, mobilne).
+
+Konsekwentna kolorystyka i nawigacja: Spójny wygląd i łatwa nawigacja.
+
+Łatwość obsługi: Intuicyjne ścieżki użytkownika.
+
+Tryb ciemny/jasny: Opcjonalny tryb wyświetlania.
+
+# 11. Etapy Realizacji / Harmonogram (Przykładowy) ?? TEZ DO REWIZJI ??
+Faza 1: Planowanie (1 tydzień)
+
+Określenie szczegółowych wymagań, wybór technologii.
+
+Faza 2: Backend (2 tygodnie)
+
+Budowa API, modeli danych, logiki biznesowej.
+
+Faza 3: Frontend (2 tygodnie)
+
+Implementacja interfejsu użytkownika, integracja z API.
+
+Faza 4: Testy i Real-time (1 tydzień)
+
+Implementacja WebSocket, testy jednostkowe i integracyjne.
+
+Faza 5: Wdrożenie (1 tydzień)
+
+Konfiguracja Docker, CI/CD, wdrożenie na serwerze.
