@@ -45,65 +45,62 @@ Aktualizacje w czasie rzeczywistym: Dostępność miejsc, status rezerwacji.
 # 4. Wymagania Niefunkcjonalne
 Wydajność: Czas odpowiedzi systemu na kluczowe operacje (np. wyszukiwanie seansów, rezerwacja) poniżej 1 sekundy.
 
-Bezpieczeństwo: Użycie protokołu HTTPS, szyfrowanie haseł (np. bcrypt)**??? to do rewizji ???**
-
 Użyteczność: Intuicyjny interfejs użytkownika
 
-Zgodność: Responsywny interfejs użytkownika, dostosowany do urządzeń desktopowych, tabletów i mobilnych. **??? to do rewizji ???**
-
 # 5. Architektura Systemu
-Typ architektury: Klient-Serwer (np. Model-View-Controller/Service).
+Typ architektury: Klient-Serwer.
 
 Komponenty:
 
-Frontend: Interfejs użytkownika dostępny przez przeglądarkę.
+Frontend: Interfejs użytkownika dostępny z poziomu aplikacji.
 
-Backend: Logika biznesowa, API, obsługa bazy danych.
+Backend: Logika biznesowa - płatności, API, obsługa bazy danych.
 
 Baza Danych: Przechowywanie danych o filmach, kinach, użytkownikach, rezerwacjach.
 
 WebSocket: Do komunikacji w czasie rzeczywistym (np. aktualizacja dostępności miejsc).
 
-Autoryzacja: Mechanizm uwierzytelniania i autoryzacji (np. JWT). **?? to do rewizji ??**
 
-# 6. Zastosowane Algorytmy (Przykłady) **?? TO BARDZO WAZNE DO REWIZJI CALOSC ??**
-Algorytmy uwierzytelniania: Tokenizacja i walidacja JWT, szyfrowanie haseł (bcrypt). 
+# 6. Zastosowane Algorytmy 
 
-Zarządzanie sesją: Wygasanie tokenów, mechanizmy odświeżania sesji. 
+# 7. Struktura Klas (na podstawie diagramu)
+## Jak przedstawiono na diagramie klas, system będzie składał się z następujących kluczowych klas:
 
-Algorytmy notyfikacji: Sprawdzanie zbliżających się seansów, wyzwalanie powiadomień. 
+User: Reprezentuje użytkownika systemu z danymi takimi jak userId, name, email, password, phoneNumber.
 
-Algorytmy kolejkowania wiadomości: Buforowanie i kolejkowanie aktualizacji dostępności miejsc dla wielu klientów (WebSocket).
+Admin: Reprezentuje administratora systemu z danymi takimi jak adminId, name, email, password. Odpowiada za zarządzanie filmami, kinami, seansami.
 
-# 7. Struktura Klas (na podstawie zaktualizowanego diagramu)
-Jak przedstawiono na diagramie klas, system będzie składał się z następujących kluczowych klas, reprezentujących model danych aplikacji:
+Movie: Przechowuje informacje o filmie (movieId, title, description, language, genre, durationMinutes, releaseDate, posterUrl).
 
-User: Reprezentuje użytkownika systemu. Zawiera podstawowe dane takie jak userId (int), name, email, password i phoneNumber. Odpowiada za przechowywanie informacji o klientach korzystających z systemu.
+Theatre: Reprezentuje kino (theatreId, name, address, city).
 
-Admin: Reprezentuje administratora systemu. Posiada atrybuty takie jak adminId (int), name, email i password. Administratorzy odpowiadają za zarządzanie treścią systemu, taką jak filmy, kina i seanse.
+Screen: Reprezentuje salę kinową w danym kinie (screenId, name, capacity, theatreId).
 
-Movie: Przechowuje szczegółowe informacje o filmie, takie jak movieId (int), title, description, language, genre, audioType (int: ORIGINAL, DUBBING, SUBTITLES), durationMinutes (int), releaseDate (Date) i posterUrl. Klasa ta jest centralnym punktem zarządzania treścią filmową.
+Seat: Reprezentuje pojedyncze miejsce w sali kinowej (seatId, seatNumber, rowNumber, type, screenId).
 
-Theatre: Reprezentuje fizyczną lokalizację kina. Atrybuty to theatreId (int), name, address i city. Każde kino może zawierać wiele sal kinowych.
+Show: Reprezentuje pojedynczy seans filmowy (showId, showTime, showDate, price, movieId, screenId).
 
-Screen: Reprezentuje pojedynczą salę kinową w danym kinie. Posiada atrybuty takie jak screenId (int), name, capacity (int) oraz referencję do theatreId (int), do którego należy. Dodatkowo, zawiera listę Rows, co wskazuje na strukturę sali kinowej podzielonej na rzędy.
+Booking: Reprezentuje rezerwację dokonaną przez użytkownika (bookingId, bookingTime, totalAmount, status, userId, showId).
 
-Row: Nowa klasa reprezentująca rząd w sali kinowej. Zawiera listę obiektów Seat i atrybut rowType (int: BASIC, VIP, SPECIAL), definiujący typ rzędu. To pozwala na bardziej szczegółowe odwzorowanie układu sali.
+Payment: Przechowuje dane dotyczące płatności za rezerwację (paymentId, amount, paymentMethod, transactionId, paymentStatus, bookingId).
 
-Seat: Reprezentuje pojedyncze miejsce w rzędzie sali kinowej. Atrybuty to seatId (int), seatNumber (int) i type (String). Miejsca są powiązane z rzędami, a nie bezpośrednio z salą.
+BookedSeat: Klasa asocjacyjna, która łączy Booking, Seat i Show, śledząc które miejsca są zarezerwowane dla danego seansu w ramach konkretnej rezerwacji (bookedSeatId, bookingId, seatId, showId, status).
 
-Show: Reprezentuje pojedynczy seans filmowy, czyli konkretną projekcję filmu w danej sali o określonym czasie. Atrybuty to showId (int), showTime (Date), showDate (Date), price (double), movieId (int) i screenId (int).
+## Podział logiczny na warstwy (przykładowy):
 
-Booking: Reprezentuje rezerwację dokonaną przez użytkownika. Zawiera bookingId (int), bookingTime (Date), totalAmount (double), status (int: PENDING, CONFIRMED, CANCELLED), userId (int) i showId (int).
+Model: Klasy reprezentujące encje danych (np. User, Movie, Booking).
 
-Payment: Przechowuje dane dotyczące transakcji płatniczej za rezerwację. Atrybuty to paymentId (int), amount (double), paymentMethod (String), transactionId (int) i paymentStatus (boolean: SUCCESS, FAILED), a także referencję bookingId (int).
+Serwisy: Logika biznesowa (np. UserService do rejestracji, BookingService do zarządzania rezerwacjami).
 
-BookedSeat: Klasa asocjacyjna, która łączy Booking, Seat i Show. Służy do śledzenia, które konkretne Seat (obiekt Seat) są zarezerwowane dla danego Show w ramach konkretnej Booking. Posiada atrybuty bookedSeatId (int), bookingId (int), seat (obiekt Seat), showId (int) oraz status (int: AVAILABLE, BOOKED, RESERVED).
+Kontrolery: Obsługa żądań HTTP, wystawianie REST API (np. MovieController, BookingController).
+
+Dodatkowe komponenty: WebSocketHandler, DTO (Data Transfer Objects), Repozytoria (interfejsy do bazy danych).
+
 
 # 8. Wykorzystane Technologie i Biblioteki (Przykłady) **?? TO ROWNIEZ D REWIZJI CALOSC ??**
-Frontend: React.js, TailwindCSS, React Query, React Router, Headless UI, Lucide icons.
+Frontend: JavaFX
 
-Backend: Java (np. Spring Boot), WebSocket.
+Backend: Java, WebSocket.
 
 Baza Danych: PostgreSQL lub MongoDB.
 
@@ -142,7 +139,7 @@ Przykładowy Model Danych (Booking):
   "status": "enum(PENDING, CONFIRMED, CANCELLED)"
 }
 
-# 10. Interfejs Użytkownika ?? TEZ DO REWIZJI ??
+# 10. Interfejs Użytkownika 
 Główne widoki:
 
 Ekran logowania i rejestracji: Formularze z walidacją danych.
@@ -161,15 +158,12 @@ Panel administracyjny: Zarządzanie filmami, kinami, seansami, użytkownikami.
 
 Elementy UX/UI:
 
-Responsywność: Dostosowanie do różnych rozmiarów ekranów (desktop, tablet, mobilne).
-
 Konsekwentna kolorystyka i nawigacja: Spójny wygląd i łatwa nawigacja.
 
 Łatwość obsługi: Intuicyjne ścieżki użytkownika.
 
-Tryb ciemny/jasny: Opcjonalny tryb wyświetlania.
 
-# 11. Etapy Realizacji / Harmonogram (Przykładowy) ?? OD TAD WSZYSTKO NIZEJ TRZEBA POZMIENIAC ??
+# 11. Etapy Realizacji / Harmonogram (Przykładowy) 
 Faza 1: Planowanie (1 tydzień)
 
 Określenie szczegółowych wymagań, wybór technologii.
