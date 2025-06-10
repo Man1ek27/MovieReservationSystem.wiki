@@ -1,4 +1,7 @@
 Integracja PostgreSQL z projektem – jak by to wyglądało?
+
+***
+
 Integracja będzie polegała na tym, że zamiast przechowywać obiekty w pamięci (np. List<Movie> movies w MovieService), będziemy je zapisywać i odczytywać z bazy danych PostgreSQL. Będzie to wymagało stworzenia warstwy dostępu do danych (Data Access Layer - DAL) lub repozytoriów dla każdej głównej encji (Movie, User, Booking, Show, etc.).
 
 Główne etapy integracji:
@@ -47,6 +50,8 @@ SQL
     `FOREIGN KEY (movie_id) REFERENCES movies(movie_id),`
     `FOREIGN KEY (screen_id) REFERENCES screens(screen_id)`
 `);`
+
+
 Modyfikacja klas Java (modeli): W klasach takich jak Movie, User, Booking, Show itd., będziesz musiał usunąć statyczny licznik id (np. static private int id = 0;), ponieważ identyfikatory będą generowane przez bazę danych (np. SERIAL w PostgreSQL).
 
 Utworzenie klas DAO (Data Access Object) / Repozytoriów: Dla każdej głównej encji (np. Movie, User, Booking, Show) stworzysz oddzielną klasę, która będzie odpowiedzialna za operacje CRUD (Create, Read, Update, Delete) na bazie danych.
